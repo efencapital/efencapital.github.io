@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informácie a trading cesta | Efen Capital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0D10;
+      --surface: #12151B;
+      --surface-2: #171B22;
+      --gold: #C5A059;
+      --text: #F4F5F6;
+      --muted: #A6AEBA;
+      --border: rgba(197, 160, 89, 0.24);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.65;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 6%;
+      background: rgba(11, 13, 16, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      opacity: 0.88;
+    }
+    nav a:hover { color: var(--gold); opacity: 1; }
+    .lang-btn {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    main { max-width: 980px; margin: 0 auto; padding: 56px 6% 84px; }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+    h1 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 1.1; }
+    h2 { font-size: 1.8rem; }
+    .lead { color: var(--muted); max-width: 740px; font-size: 1.05rem; margin-bottom: 36px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .timeline { display: grid; gap: 16px; margin-top: 14px; }
+    .item {
+      border-left: 2px solid var(--gold);
+      padding-left: 16px;
+    }
+    .item strong { color: var(--gold); display: block; margin-bottom: 4px; }
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .rule-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--bg);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 8px;
+    }
+    .btn-ghost {
+      color: var(--gold);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 6%;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Efen Capital</a>
+    <nav>
+      <a href="/pre-investorov/" data-i18n="nav_investors">Pre investorov</a>
+      <a href="#cesta" data-i18n="nav_journey">Trading cesta</a>
+      <a href="#riziko" data-i18n="nav_risk">Pravidlá rizika</a>
+      <a href="#neuspechy" data-i18n="nav_mistakes">Chyby &amp; pravda</a>
+      <button class="lang-btn" id="langToggle" type="button">EN</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="eyebrow" data-i18n="eyebrow">O majiteľovi · /informacie/</div>
+    <h1 data-i18n="h1">Moja trading cesta bez filtra.</h1>
+    <p class="lead" data-i18n="lead">
+      Efen Capital nevznikol zo sľubov rýchleho zisku. Tento prehľad sumarizuje, ako som sa dopracoval k dnešnému prístupu, aké mantinely dodržiavam a kde som urobil najdrahšie chyby.
+    </p>
+
+    <section class="panel" id="cesta">
+      <h2 data-i18n="journey_title">Vývoj prístupu</h2>
+      <div class="timeline">
+        <div class="item">
+          <strong data-i18n="t1_head">1. Fáza hľadania a overovania</strong>
+          <span data-i18n="t1_body">Testovanie trhových štruktúr, pochopenie rozdielu medzi náhodnou sériou a opakovateľnou výhodou.</span>
+        </div>
+        <div class="item">
+          <strong data-i18n="t2_head">2. Fáza disciplíny a exekúcie</strong>
+          <span data-i18n="t2_body">Zavedenie pevných stop-loss pravidiel, denníka obchodov a odmietnutie impulzívneho navyšovania pozícií.</span>
+        </div>
+        <div class="item">
+          <strong data-i18n="t3_head">3. Fáza Efen Capital</strong>
+          <span data-i18n="t3_body">Budovanie infraštruktúry, transparentnej evidencie a osobného dialógu s investormi pred akýmkoľvek vstupom.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="riziko">
+      <h2 data-i18n="risk_title">Pravidlá riadenia rizika</h2>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <strong style="color:var(--gold);" data-i18n="r1_h">Kapitál na 1. mieste</strong>
+          <p style="margin:6px 0 0;color:var(--muted);" data-i18n="r1_b">Cieľom je prežiť nepriaznivé obdobia bez trvalého poškodenia účtu.</p>
+        </div>
+        <div class="rule-card">
+          <strong style="color:var(--gold);" data-i18n="r2_h">Žiadne sľuby výnosov</strong>
+          <p style="margin:6px 0 0;color:var(--muted);" data-i18n="r2_b">Minulé výsledky ani príprava fondu negarantujú budúci zisk.</p>
+        </div>
+        <div class="rule-card">
+          <strong style="color:var(--gold);" data-i18n="r3_h">Auditovateľnosť</strong>
+          <p style="margin:6px 0 0;color:var(--muted);" data-i18n="r3_b">Každá zmena pravidiel má svoj záznam a dôvod.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="neuspechy">
+      <h2 data-i18n="mistakes_title">Otvorená evidencia neúspechov</h2>
+      <p style="color:var(--muted);" data-i18n="mistakes_body">
+        Sem priebežne dopisuj reálne lekcie (napr. overtrading po dobrom týždni, podcenenie volatility pri makrodátach, oneskorené rezanie straty). Pre investorov je čitateľnosť chýb často cennejšia než samotný „highlight reel“.
+      </p>
+      <div class="cta-row">
+        <a class="btn-gold" href="/pre-investorov/" data-i18n="cta_investors">Späť na /pre-investorov/</a>
+        <a class="btn-ghost" href="mailto:efencapital@gmail.com?subject=investor" data-i18n="cta_mail">Napísať (predmet: investor)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Efen Capital · <a href="mailto:efencapital@gmail.com?subject=investor" style="color:var(--gold);">efencapital@gmail.com</a> · Predmet: <strong>investor</strong>
+  </footer>
+
+  <script>
+    const en = {
+      nav_investors: "For investors",
+      nav_journey: "Trading journey",
+      nav_risk: "Risk rules",
+      nav_mistakes: "Mistakes & truth",
+      eyebrow: "About the owner · /informacie/",
+      h1: "My trading journey unfiltered.",
+      lead: "Efen Capital was not built on quick-profit promises. This page outlines how my execution matured, the risk guardrails I keep, and where my costliest mistakes happened.",
+      journey_title: "Evolution of approach",
+      t1_head: "1. Exploration & validation",
+      t1_body: "Testing market structure and separating variance from repeatable edge.",
+      t2_head: "2. Discipline & execution",
+      t2_body: "Strict stop-loss rules, trade journaling, and eliminating impulsive size-ups.",
+      t3_head: "3. Efen Capital phase",
+      t3_body: "Building infrastructure, transparent tracking, and direct investor conversations before entry.",
+      risk_title: "Risk management rules",
+      r1_h: "Capital preservation first",
+      r1_b: "Surviving adverse regimes without permanent account impairment comes first.",
+      r2_h: "No return guarantees",
+      r2_b: "Past performance and fund preparation do not guarantee future profits.",
+      r3_h: "Auditability",
+      r3_b: "Every rule change is logged with its rationale.",
+      mistakes_title: "Open record of mistakes",
+      mistakes_body: "Log real lessons here over time (e.g., overtrading after a strong week, underestimating macro volatility, late cut losses). Honest failure notes build real trust.",
+      cta_investors: "Back to /pre-investorov/",
+      cta_mail: "Email (subject: investor)"
+    };
+    const sk = {};
+    document.querySelectorAll("[data-i18n]").forEach(el => { sk[el.dataset.i18n] = el.textContent; });
+    let lang = localStorage.getItem("efen_lang") || "sk";
+    const btn = document.getElementById("langToggle");
+    function setLang(next) {
+      lang = next;
+      localStorage.setItem("efen_lang", lang);
+      document.documentElement.lang = lang;
+      btn.textContent = lang === "sk" ? "EN" : "SK";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.dataset.i18n;
+        el.textContent = lang === "en" && en[k] ? en[k] : sk[k];
+      });
+    }
+    btn.addEventListener("click", () => setLang(lang === "sk" ? "en" : "sk"));
+    setLang(lang);
+  </script>
+</body>
+</html>
