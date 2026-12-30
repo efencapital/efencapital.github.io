@@ -65,6 +65,9 @@
     .nav-actions { display: flex; align-items: center; gap: 10px; }
 
     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border: 1px solid var(--border);
       background: transparent;
       color: var(--white);
@@ -192,19 +195,6 @@
       gap: 20px;
       flex-wrap: wrap;
     }
-
-    /* Login Modal */
-    dialog {
-      margin: auto;
-      background: var(--surface);
-      color: var(--white);
-      border: 1px solid var(--gold);
-      padding: 28px;
-      max-width: 400px;
-      width: calc(100% - 32px);
-    }
-    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
-    .dialog-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
   </style>
 </head>
 <body>
@@ -221,7 +211,7 @@
           <button type="button" id="btn-sk" class="active">SK</button>
           <button type="button" id="btn-en">EN</button>
         </div>
-        <button type="button" class="btn btn-gold" id="open-login" data-i18n="login_btn">Prihlásenie</button>
+        <a href="./pre-investorov/" class="btn btn-gold" data-i18n="investors_btn">Pre investorov</a>
       </div>
     </div>
   </header>
@@ -236,7 +226,7 @@
         </p>
         <div class="hero-cta">
           <a href="#contact" class="btn btn-gold" data-i18n="cta_contact">Kontaktovať</a>
-          <a href="#about" class="btn" data-i18n="cta_about">O nás</a>
+          <a href="./pre-investorov/" class="btn" data-i18n="cta_investors">Pre investorov</a>
         </div>
       </div>
     </section>
@@ -269,8 +259,8 @@
         <p data-i18n="faq1_a">Nie. Obchodovanie na finančných trhoch vždy nesie riziko straty kapitálu.</p>
       </details>
       <details class="faq-item">
-        <summary data-i18n="faq2_q">Ako funguje prihlásenie?</summary>
-        <p data-i18n="faq2_a">Na statickom webe slúži prihlasovacie okno zatiaľ ako ukážka; overovanie účtov bude pripojené v ďalšej fáze.</p>
+        <summary data-i18n="faq2_q">Ako funguje vstup pre investorov?</summary>
+        <p data-i18n="faq2_a">Všetky základné informácie, postup a kontakt nájdeš v sekcii Pre investorov.</p>
       </details>
       <details class="faq-item">
         <summary data-i18n="faq3_q">Prečo zdôrazňujete neúspechy?</summary>
@@ -298,27 +288,14 @@
     </div>
   </footer>
 
-  <dialog id="login-dialog">
-    <div class="dialog-top">
-      <h3 data-i18n="login_title">Prihlásenie</h3>
-      <button type="button" class="btn" id="close-login">✕</button>
-    </div>
-    <form id="login-form">
-      <input type="email" required placeholder="E-mail" />
-      <input type="password" required placeholder="Heslo / Password" />
-      <button type="submit" class="btn btn-gold" data-i18n="login_submit">Pokračovať</button>
-      <p class="form-note" id="login-status" data-i18n="login_note">Klientska zóna je zatiaľ v príprave (bez serverového overenia).</p>
-    </form>
-  </dialog>
-
   <script>
     const translations = {
       sk: {
-        nav_about: "O nás", nav_faq: "FAQ", nav_contact: "Kontakt", login_btn: "Prihlásenie",
+        nav_about: "O nás", nav_faq: "FAQ", nav_contact: "Kontakt", investors_btn: "Pre investorov",
         hero_eyebrow: "F. N. • Priamy prístup",
         hero_title: "Disciplína namiesto sľubov.",
         hero_sub: "Jasnosť, riadenie rizika a otvorená evidencia neúspechov ako dôkaz poctivej práce.",
-        cta_contact: "Kontaktovať", cta_about: "O nás",
+        cta_contact: "Kontaktovať", cta_investors: "Pre investorov",
         about_title: "O nás",
         about_lead: "Efen Capital stojí na myšlienke pokojného partnera, ktorý hovorí fakty na rovinu. Namiesto marketingových fráz kladieme dôraz na kontrolu strát a opakovatelný proces.",
         card1_t: "Jasnosť", card1_p: "Žiadne zložité schémy. Každé rozhodnutie má definovaný limit rizika.",
@@ -326,19 +303,17 @@
         card3_t: "Rozvaha", card3_p: "Dlhodobý pohľad bez naháňania krátkodobého hluku.",
         faq_title: "FAQ",
         faq1_q: "Garantujete zisky?", faq1_a: "Nie. Obchodovanie na finančných trhoch vždy nesie riziko straty kapitálu.",
-        faq2_q: "Ako funguje prihlásenie?", faq2_a: "Na statickom webe slúži prihlasovacie okno zatiaľ ako ukážka; overovanie účtov bude pripojené v ďalšej fáze.",
+        faq2_q: "Ako funguje vstup pre investorov?", faq2_a: "Všetky základné informácie, postup a kontakt nájdeš v sekcii Pre investorov.",
         faq3_q: "Prečo zdôrazňujete neúspechy?", faq3_a: "Lebo práve miera a povaha chýb najlepšie ukáže, či má niekto disciplínu.",
         contact_title: "Kontakt", contact_lead: "Napíš priamo alebo použi e-mailového klienta.", send_btn: "Odoslať správu",
-        disclaimer: "Upozornenie: Obsah má len informačný charakter a nie je investičným odporúčaním.",
-        login_title: "Prihlásenie", login_submit: "Pokračovať",
-        login_note: "Klientska zóna je zatiaľ v príprave (bez serverového overenia)."
+        disclaimer: "Upozornenie: Obsah má len informačný charakter a nie je investičným odporúčaním."
       },
       en: {
-        nav_about: "About", nav_faq: "FAQ", nav_contact: "Contact", login_btn: "Sign in",
+        nav_about: "About", nav_faq: "FAQ", nav_contact: "Contact", investors_btn: "For Investors",
         hero_eyebrow: "F. N. • Direct approach",
         hero_title: "Discipline over promises.",
         hero_sub: "Clarity, risk control, and an open record of failures as proof of rigor.",
-        cta_contact: "Get in touch", cta_about: "About",
+        cta_contact: "Get in touch", cta_investors: "For Investors",
         about_title: "About",
         about_lead: "Efen Capital is built around a calm partner who states facts plainly. Instead of hype, we focus on loss limits and repeatable execution.",
         card1_t: "Clarity", card1_p: "No complicated framing. Every decision carries a defined risk bound.",
@@ -346,12 +321,10 @@
         card3_t: "Composure", card3_p: "A long-horizon view without chasing short-term noise.",
         faq_title: "FAQ",
         faq1_q: "Do you guarantee returns?", faq1_a: "No. Market trading always carries the risk of capital loss.",
-        faq2_q: "How does sign-in work?", faq2_a: "On a static site, the modal is a placeholder; real authentication will be wired up later.",
+        faq2_q: "How does investor onboarding work?", faq2_a: "All core details, steps, and contact options are in the For Investors section.",
         faq3_q: "Why highlight failures?", faq3_a: "Because the frequency and nature of mistakes reveal real discipline.",
         contact_title: "Contact", contact_lead: "Write directly or open your email client.", send_btn: "Send message",
-        disclaimer: "Disclaimer: For informational purposes only; not investment advice.",
-        login_title: "Sign in", login_submit: "Continue",
-        login_note: "Client portal is in progress (no backend authentication yet)."
+        disclaimer: "Disclaimer: For informational purposes only; not investment advice."
       }
     };
 
@@ -370,17 +343,6 @@
     document.getElementById("btn-sk").addEventListener("click", () => setLang("sk"));
     document.getElementById("btn-en").addEventListener("click", () => setLang("en"));
     setLang(localStorage.getItem("efen_lang") || "sk");
-
-    const dialog = document.getElementById("login-dialog");
-    document.getElementById("open-login").addEventListener("click", () => dialog.showModal());
-    document.getElementById("close-login").addEventListener("click", () => dialog.close());
-    document.getElementById("login-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      document.getElementById("login-status").textContent =
-        document.documentElement.lang === "en"
-          ? "Static preview only — no account session created."
-          : "Len statická ukážka — relácia nebola vytvorená.";
-    });
 
     document.getElementById("contact-form").addEventListener("submit", (e) => {
       e.preventDefault();
