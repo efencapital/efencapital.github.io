@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pre investorov | Efen Capital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0D10;
+      --surface: #12151B;
+      --surface-2: #171B22;
+      --gold: #C5A059;
+      --text: #F4F5F6;
+      --muted: #A6AEBA;
+      --border: rgba(197, 160, 89, 0.24);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 6%;
+      background: rgba(11, 13, 16, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      opacity: 0.88;
+    }
+    nav a:hover { color: var(--gold); opacity: 1; }
+    .lang-btn {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    main { max-width: 1040px; margin: 0 auto; padding: 56px 6% 80px; }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+    h1 { font-size: clamp(2.2rem, 4.5vw, 3.3rem); line-height: 1.1; }
+    h2 { font-size: 1.85rem; }
+    .lead { color: var(--muted); max-width: 720px; font-size: 1.05rem; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 34px 0 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .link-btn {
+      display: inline-block;
+      color: var(--bg);
+      background: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: 8px;
+      align-self: flex-start;
+    }
+    .link-ghost {
+      display: inline-block;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 9px 14px;
+      border-radius: 8px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+    .callout {
+      border-left: 3px solid var(--gold);
+      background: var(--surface-2);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 18px 0;
+      font-size: 0.95rem;
+    }
+    .callout code {
+      color: var(--gold);
+      background: rgba(197, 160, 89, 0.12);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    form { display: grid; gap: 16px; margin-top: 18px; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label { display: grid; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    button.primary {
+      background: var(--gold);
+      color: var(--bg);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .status { font-size: 0.9rem; color: var(--gold); min-height: 22px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 6%;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Efen Capital</a>
+    <nav>
+      <a href="/informacie/" data-i18n="nav_owner">Majiteľ &amp; cesta</a>
+      <a href="#ako-fungujeme" data-i18n="nav_how">Ako fungujeme</a>
+      <a href="#kontakt-investor" data-i18n="nav_contact">Napísať</a>
+      <button class="lang-btn" id="langToggle" type="button">EN</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="eyebrow" data-i18n="eyebrow">Zóna pre investorov</div>
+    <h1 data-i18n="h1">Fakty, proces a priamy kontakt pred vstupom.</h1>
+    <p class="lead" data-i18n="lead">
+      Namiesto anonymného klikania na „vložiť peniaze“ prechádza každý záujemca cez informácie o fonde, moju trading cestu a osobný rozhovor. Až po dohode nasleduje prístup do klientskeho prehľadu.
+    </p>
+
+    <div class="grid-3">
+      <article class="card">
+        <div>
+          <h3 data-i18n="c1_title">Majiteľ a trading cesta</h3>
+          <p data-i18n="c1_desc">Kto stojí za Efen Capital, ako sa vyvíjal môj prístup, pravidlá riadenia rizika aj otvorené chyby.</p>
+        </div>
+        <a class="link-btn" href="/informacie/" data-i18n="c1_cta">Otvoriť /informacie/</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3 data-i18n="c2_title">Ako fungujeme a fond</h3>
+          <p data-i18n="c2_desc">Štruktúra, časový horizont, limity poklesu (drawdown), reportovanie a rozdiel medzi dnešnou fázou a budúcim fondom.</p>
+        </div>
+        <a class="link-ghost" href="#ako-fungujeme" data-i18n="c2_cta">Detaily o fonde</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3 data-i18n="c3_title">Ako môžeš investovať</h3>
+          <p data-i18n="c3_desc">1. E-mail s predmetom „investor“ → 2. Stretnutie / call → 3. Dohoda a prihlasovacie údaje do prehľadu.</p>
+        </div>
+        <a class="link-ghost" href="#kontakt-investor" data-i18n="c3_cta">Prejsť na formulár</a>
+      </article>
+    </div>
+
+    <section class="panel" id="ako-fungujeme">
+      <h2 data-i18n="how_title">Informácie o fonde a dôležité upozornenia</h2>
+      <p data-i18n="how_p1">
+        Efen Capital stavia na disciplíne, jasných limitoch rizika a transparentnej evidencii výsledkov. Počas úvodného stretnutia prechádzame reálne podmienky, očakávanú volatilitu, poplatkovú logiku a spôsob, akým sa sleduje vývoj účtu.
+      </p>
+      <div class="callout" data-i18n-html="email_rule">
+        Priamy e-mail pre záujemcov: <a href="mailto:efencapital@gmail.com?subject=investor" style="color:#C5A059;">efencapital@gmail.com</a> — do predmetu prosím vždy uveďte slovo <code>investor</code>.
+      </div>
+      <p style="color:var(--muted);font-size:0.92rem;margin-bottom:0;" data-i18n="disclaimer">
+        Upozornenie: Obchodovanie na finančných trhoch nesie riziko straty kapitálu. Táto stránka neslúži ako verejná výzva na investovanie ani ako platobná brána; vstup prebieha výhradne po individuálnej komunikácii a v súlade s platným právnym rámcom.
+      </p>
+    </section>
+
+    <section class="panel" id="kontakt-investor">
+      <h2 data-i18n="form_title">Priama správa pre majiteľa</h2>
+      <p class="lead" style="font-size:0.96rem;" data-i18n="form_desc">
+        Vyplňte správu nižšie. Predmet sa automaticky nastaví na <strong>investor</strong> (môžete doplniť napr. <em>investor – stretnutie</em>).
+      </p>
+
+      <!-- Ak neskôr napojíš Formspree, doplň action="https://formspree.io/f/TVOJE_ID" a method="POST" -->
+      <form id="investorForm">
+        <div class="form-row">
+          <label>
+            <span data-i18n="lbl_name">Meno a priezvisko</span>
+            <input type="text" id="name" required placeholder="napr. Peter Kováč" />
+          </label>
+          <label>
+            <span data-i18n="lbl_email">Váš e-mail</span>
+            <input type="email" id="email" required placeholder="meno@domena.sk" />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            <span data-i18n="lbl_subject">Predmet</span>
+            <input type="text" id="subject" value="investor" required />
+          </label>
+          <label>
+            <span data-i18n="lbl_format">Preferovaný kontakt</span>
+            <select id="format">
+              <option value="Online meeting">Online meeting</option>
+              <option value="Osobná schôdzka">Osobná schôdzka</option>
+              <option value="E-mailová odpoveď">E-mailová odpoveď</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          <span data-i18n="lbl_msg">Správa / otázky na fond</span>
+          <textarea id="message" required placeholder="Napíšte, čo vás zaujíma, orientačný horizont a kedy vám vyhovuje hovor..."></textarea>
+        </label>
+
+        <div class="actions">
+          <button class="primary" type="submit" data-i18n="btn_send">Odoslať cez e-mail (efencapital@gmail.com)</button>
+          <button class="secondary" type="button" id="copyBtn" data-i18n="btn_copy">Kopírovať správu</button>
+          <span class="status" id="statusMsg"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    Efen Capital · <a href="mailto:efencapital@gmail.com?subject=investor" style="color:var(--gold);">efencapital@gmail.com</a> · Predmet: <strong>investor</strong>
+  </footer>
+
+  <script>
+    const i18n = {
+      en: {
+        nav_owner: "Owner & journey",
+        nav_how: "How we operate",
+        nav_contact: "Message",
+        eyebrow: "Investor portal",
+        h1: "Facts, process, and direct contact before entry.",
+        lead: "Instead of one-click deposits, every prospect reviews the fund overview, my trading journey, and meets for a call. Dashboard credentials are shared only after alignment.",
+        c1_title: "Owner & trading journey",
+        c1_desc: "Who runs Efen Capital, how my execution evolved, risk rules, and open mistakes.",
+        c1_cta: "Open /informacie/",
+        c2_title: "How we operate & fund",
+        c2_desc: "Structure, time horizon, drawdown limits, reporting, and current vs. future fund setup.",
+        c2_cta: "Fund details",
+        c3_title: "How to invest",
+        c3_desc: "1. Email with subject “investor” → 2. Call / meeting → 3. Agreement & dashboard access.",
+        c3_cta: "Go to form",
+        how_title: "Fund information & important notices",
+        how_p1: "Efen Capital focuses on discipline, strict risk limits, and transparent tracking. During the initial meeting we cover real terms, expected volatility, fees, and reporting.",
+        email_rule: 'Direct investor email: <a href="mailto:efencapital@gmail.com?subject=investor" style="color:#C5A059;">efencapital@gmail.com</a> — please include <code>investor</code> in the subject line.',
+        disclaimer: "Disclaimer: Trading involves risk of capital loss. This page is not a public solicitation or payment gateway; onboarding happens only after direct review and legal compliance.",
+        form_title: "Direct message to the owner",
+        form_desc: "Complete the form below. The subject defaults to <strong>investor</strong>.",
+        lbl_name: "Full name",
+        lbl_email: "Your email",
+        lbl_subject: "Subject",
+        lbl_format: "Preferred contact",
+        lbl_msg: "Message / questions about the fund",
+        btn_send: "Send via email (efencapital@gmail.com)",
+        btn_copy: "Copy message"
+      }
+    };
+
+    const skDefaults = {};
+    document.querySelectorAll("[data-i18n], [data-i18n-html]").forEach(el => {
+      const key = el.dataset.i18n || el.dataset.i18nHtml;
+      skDefaults[key] = el.dataset.i18nHtml ? el.innerHTML : el.textContent;
+    });
+
+    let lang = localStorage.getItem("efen_lang") || "sk";
+    const toggleBtn = document.getElementById("langToggle");
+
+    function applyLang(nextLang) {
+      lang = nextLang;
+      localStorage.setItem("efen_lang", lang);
+      document.documentElement.lang = lang;
+      toggleBtn.textContent = lang === "sk" ? "EN" : "SK";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.dataset.i18n;
+        el.textContent = lang === "en" && i18n.en[k] ? i18n.en[k] : skDefaults[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const k = el.dataset.i18nHtml;
+        el.innerHTML = lang === "en" && i18n.en[k] ? i18n.en[k] : skDefaults[k];
+      });
+    }
+
+    toggleBtn.addEventListener("click", () => applyLang(lang === "sk" ? "en" : "sk"));
+    applyLang(lang);
+
+    function buildEmailPayload() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      let subject = document.getElementById("subject").value.trim() || "investor";
+      if (!subject.toLowerCase().includes("investor")) {
+        subject = "investor - " + subject;
+      }
+      const format = document.getElementById("format").value;
+      const message = document.getElementById("message").value.trim();
+      const body = `Meno: ${name}\nE-mail: ${email}\nPreferovaný kontakt: ${format}\n\nSpráva:\n${message}`;
+      return { subject, body };
+    }
+
+    document.getElementById("investorForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const { subject, body } = buildEmailPayload();
+      const mailto = `mailto:efencapital@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+      document.getElementById("statusMsg").textContent = "Otváram e-mailového klienta pre efencapital@gmail.com…";
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const { subject, body } = buildEmailPayload();
+      const text = `Komu: efencapital@gmail.com\nPredmet: ${subject}\n\n${body}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("statusMsg").textContent = "Správa skopírovaná do schránky.";
+      } catch {
+        document.getElementById("statusMsg").textContent = "Kopírovanie zlyhalo, odošlite cez tlačidlo e-mailu.";
+      }
+    });
+  </script>
+</body>
+</html>
