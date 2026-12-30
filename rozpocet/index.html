@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rozpočet | Efen Capital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0D10;
+      --card: #12151B;
+      --gold: #C5A059;
+      --text: #F4F5F6;
+      --muted: #9CA3AF;
+      --border: #232832;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6%;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .back {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .back:hover { color: var(--text); }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 50px 20px;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.6rem;
+      margin: 0 0 8px 0;
+      font-weight: 600;
+    }
+    .updated {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 36px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 22px;
+    }
+    .card-label {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .card-value {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+    tr:last-child td { border-bottom: none; }
+    .amount {
+      color: var(--gold);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .note { color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../" class="logo">EFEN CAPITAL</a>
+    <a href="../" class="back">← Späť na hlavnú stránku</a>
+  </header>
+
+  <main>
+    <h1>Rozpočet</h1>
+    <div class="updated" id="updated">Načítavam údaje...</div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">Celkový rozpočet</div>
+        <div class="card-value" id="total">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Využité</div>
+        <div class="card-value" id="used">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Rezerva</div>
+        <div class="card-value" id="reserve">—</div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Položka</th>
+          <th>Suma</th>
+          <th>Poznámka</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+
+  <script>
+    fetch('data.json?t=' + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('updated').textContent = 'Posledná aktualizácia: ' + data.aktualizovane;
+        document.getElementById('total').textContent = data.celkovy_rozpocet;
+        document.getElementById('used').textContent = data.vyuzite;
+        document.getElementById('reserve').textContent = data.rezerva;
+
+        const tbody = document.getElementById('rows');
+        tbody.innerHTML = '';
+        data.polozky.forEach(item => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${item.nazov}</td>
+            <td class="amount">${item.suma}</td>
+            <td class="note">${item.poznamka}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      })
+      .catch(() => {
+        document.getElementById('updated').textContent = 'Nepodarilo sa načítať súbor data.json.';
+      });
+  </script>
+</body>
+</html>
