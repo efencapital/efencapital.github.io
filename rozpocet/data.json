@@ -1,0 +1,11 @@
+{
+  "aktualizovane": "30. 12. 2026",
+  "celkovy_rozpocet": "10 000 €",
+  "vyuzite": "1 250 €",
+  "rezerva": "8 750 €",
+  "polozky": [
+    { "nazov": "Doména a infraštruktúra", "suma": "50 €", "poznamka": "GitHub Pages + príprava na doménu" },
+    { "nazov": "Dáta a analytické nástroje", "suma": "400 €", "poznamka": "Ročný prístup k dátam" },
+    { "nazov": "Právna a administratívna rezerva", "suma": "800 €", "poznamka": "Konzultácie a nastavenie procesu" }
+  ]
+}
